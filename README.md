@@ -12,7 +12,9 @@ Esta aplicación está lista para desplegarse en [Streamlit Cloud](https://strea
 - **Vista operativa**: Diseñada para operarios de planta
 - **Interfaz industrial**: Estilo Schneider Electric
 - **Múltiples variables**: Análisis de todas las variables de proceso simultáneamente
+- **Análisis de variable individual**: Página dedicada para análisis detallado de una variable
 - **Métricas del modelo**: MAE, RMSE, R², tasa de anomalías
+- **Documentación para desarrolladores**: Páginas que explican cómo construir cada visualización desde SQL
 
 ## 🛠️ Tecnologías
 
@@ -24,7 +26,15 @@ Esta aplicación está lista para desplegarse en [Streamlit Cloud](https://strea
 ## 📁 Estructura
 
 ```
-├── app.py                    # Aplicación principal
+├── app.py                    # Aplicación principal (Dashboard)
+├── pages/                    # Páginas adicionales
+│   ├── 1_Analisis_Variable_Individual.py  # Análisis detallado de variable
+│   ├── 2_Tarjetas_Estado.py                # Documentación: Tarjetas de estado
+│   ├── 3_Series_Temporales_Anomalias.py    # Documentación: Series temporales
+│   ├── 4_Variables_Mas_Anomalias.py       # Documentación: Gráfico de barras
+│   ├── 5_Tabla_Anomalias_Recientes.py     # Documentación: Tabla de anomalías
+│   ├── 6_Analisis_Variable_Individual_Doc.py  # Documentación: Análisis variable
+│   └── README.md                           # Documentación de páginas
 ├── requirements.txt          # Dependencias
 ├── .streamlit/
 │   └── config.toml          # Configuración de tema
@@ -61,3 +71,14 @@ El dashboard espera archivos CSV con los siguientes campos:
 - El dashboard busca automáticamente el archivo más reciente de anomalías en `pipeline/results/`
 - En producción, modificar `load_anomalies_data()` para conectar con tu fuente de datos
 - Los modelos Prophet se cargan desde `pipeline/models/prophet/`
+
+## 📚 Documentación para Desarrolladores
+
+El dashboard incluye páginas de documentación que explican cómo construir cada visualización desde las tablas SQL. Estas páginas están disponibles en el menú lateral y proporcionan:
+
+- Consultas SQL de ejemplo para cada visualización
+- Guías conceptuales de implementación front-end
+- Estructura de datos requerida
+- Consideraciones de rendimiento y mejores prácticas
+
+Ver `pages/README.md` para más información sobre las páginas de documentación disponibles.

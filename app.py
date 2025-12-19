@@ -17,7 +17,7 @@ st.set_page_config(
     page_title="Sistema de Detección de Anomalías",
     page_icon=None,
     layout="wide",
-    initial_sidebar_state="collapsed"
+    initial_sidebar_state="expanded"
 )
 
 # CSS personalizado con fuente Nunito y estilo Schneider
@@ -399,6 +399,17 @@ def main():
     
     # Sidebar
     with st.sidebar:
+        st.markdown("### Documentación")
+        st.markdown("""
+        **Para Desarrolladores Web:**
+        
+        Las páginas de documentación explican cómo construir cada visualización desde las tablas SQL.
+        
+        Incluyen:
+        - Consultas SQL de ejemplo
+        - Guías de implementación front-end
+        """)
+        st.markdown("---")
         st.markdown("### Configuración")
         
         # Selector de variable (priorizar las que requieren revisión)
@@ -446,6 +457,14 @@ def main():
     # ==========================================
     
     st.title("Sistema de Detección de Anomalías")
+    
+    # Nota sobre documentación
+    st.info("""
+    **Documentación para Desarrolladores**: 
+    Usa el menú lateral para acceder a las páginas de documentación que explican cómo construir 
+    cada visualización desde las tablas SQL. Incluye consultas SQL y guías de implementación front-end.
+    """)
+    
     st.markdown("---")
     
     # Alerta de anomalías persistentes
